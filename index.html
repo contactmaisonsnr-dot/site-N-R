@@ -1178,6 +1178,20 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   #page-apropos .ap-cards > div { padding-left: 16px !important; margin-bottom: 28px; }
   #page-apropos .ap-cards h4 { font-size: 24px !important; }
 }
+
+/* Portfolio vertical : une photographie et un titre par projet. */
+#page-projets .project-overview{display:flex;flex-direction:column;gap:clamp(44px,6vw,88px);max-width:1120px;margin:0 auto}
+#page-projets .project-cover{display:flex;flex-direction:column;gap:16px;width:100%;padding:0;transform:none;animation:none;opacity:1}
+#page-projets .project-cover-image{display:block;width:100%;aspect-ratio:3/2;background:#eee8dd}
+#page-projets .project-cover-image img{width:100%;height:100%;object-fit:cover;object-position:center}
+#page-projets .project-cover strong{font:400 clamp(24px,2.4vw,34px)/1.25 var(--serif);margin:0;max-width:38ch;text-align:left}
+#page-projets .project-cover:hover strong{color:var(--bordeaux)}
+@media(max-width:768px){
+ #page-projets .project-overview{gap:42px}
+ #page-projets .project-cover{gap:12px}
+ #page-projets .project-cover-image{aspect-ratio:4/3}
+ #page-projets .project-cover strong{font-size:25px}
+}
 </style>
 </head>
 <body>
@@ -1346,7 +1360,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div class="projets-page-header">
 <h2 class="section-title">Projets</h2>
 </div>
-<div class="project-overview"><button type="button" class="project-cover" data-project="0"><span class="project-cover-image"><img alt="Maison de plain-pied, Domont — pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/></span><strong>Maison de plain-pied, Domont</strong><span>Rénovation complète · Projet de mémoire</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="1"><span class="project-cover-image"><img loading="lazy" decoding="async" alt="Vue générale du palier dans la teinte Ivoire" src="nr-images-etudes-3392086d512374.png"></span><strong>Étude colorimétrique, copropriété, Le Pecq</strong><span>Étude colorimétrique · Yvelines</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="2"><span class="project-cover-image"><img alt="Maison d'architecte, Maisons-Laffitte — salle de bain"  decoding="async" height="1254" loading="lazy" src="images/maisons-laffitte/salle-de-bain-1.jpg" width="1254"/></span><strong>Maison d'architecte, Maisons-Laffitte</strong><span>Rénovation &amp; agrandissement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="3"><span class="project-cover-image"><img alt="Studio parisien, Paris 15e — salon"  decoding="async" height="1236" loading="lazy" src="images/studio-paris/salon.jpg" width="1600"/></span><strong>Studio parisien, Paris 15e</strong><span>Conseil décoration</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="4"><span class="project-cover-image"><img alt="Maison avec écuries, Normandie — vue d'ensemble"  decoding="async" height="900" loading="lazy" src="images/normandie/vue-ensemble.jpg" width="1600"/></span><strong>Maison avec écuries, Normandie</strong><span>Conseil réagencement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="5"><span class="project-cover-image"><img alt="Proposition de rénovation, Maisons-Laffitte — projection 3D de la pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/maisons-laffitte-agence/piece-de-vie.jpg" width="1600"/></span><strong>Proposition de rénovation, en partenariat avec L'agence internationale — Maisons-Laffitte</strong><span>Projection 3D · Partenariat agence</span><span class="project-open">Voir le projet →</span></button></div><button id="projects-back" type="button" hidden>← Tous les projets</button><div class="projet-detail" id="projet-domont" tabindex="-1">
+<div class="project-overview"><button type="button" class="project-cover" data-project="0"><span class="project-cover-image"><img alt="Maison de plain-pied, Domont — pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/></span><strong>Maison de plain-pied, Domont</strong></button><button type="button" class="project-cover" data-project="1"><span class="project-cover-image"><img loading="lazy" decoding="async" alt="Vue générale du palier dans la teinte Ivoire" src="nr-images-etudes-3392086d512374.png"></span><strong>Étude colorimétrique, copropriété, Le Pecq</strong></button><button type="button" class="project-cover" data-project="2"><span class="project-cover-image"><img alt="Maison d'architecte, Maisons-Laffitte — salle de bain"  decoding="async" height="1254" loading="lazy" src="images/maisons-laffitte/salle-de-bain-1.jpg" width="1254"/></span><strong>Maison d'architecte, Maisons-Laffitte</strong></button><button type="button" class="project-cover" data-project="3"><span class="project-cover-image"><img alt="Studio parisien, Paris 15e — salon"  decoding="async" height="1236" loading="lazy" src="images/studio-paris/salon.jpg" width="1600"/></span><strong>Studio parisien, Paris 15e</strong></button><button type="button" class="project-cover" data-project="4"><span class="project-cover-image"><img alt="Maison avec écuries, Normandie — vue d'ensemble"  decoding="async" height="900" loading="lazy" src="images/normandie/vue-ensemble.jpg" width="1600"/></span><strong>Maison avec écuries, Normandie</strong></button><button type="button" class="project-cover" data-project="5"><span class="project-cover-image"><img alt="Proposition de rénovation, Maisons-Laffitte — projection 3D de la pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/maisons-laffitte-agence/piece-de-vie.jpg" width="1600"/></span><strong>Proposition de rénovation, en partenariat avec L'agence internationale — Maisons-Laffitte</strong></button></div><button id="projects-back" type="button" hidden>← Tous les projets</button><div class="projet-detail" id="projet-domont" tabindex="-1">
 <div class="projet-visuel projet-carousel" data-carousel="">
 <div class="carousel-track">
 <img alt="Maison de plain-pied, Domont — pièce de vie" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/>
@@ -1924,4 +1938,5 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  showProjectOverview();
  </script></body>
 </html>
+
 
