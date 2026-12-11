@@ -1122,6 +1122,14 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 .project-cover[data-project="1"] img{object-position:center 70%}
 @media(min-width:769px){#page-contact .contact-page{min-height:820px}#page-contact .contact-left{height:100%}}
 @media(max-width:768px){.illustration-dialog .meuble-visuels{grid-template-columns:1fr}.audience button{width:145px}}
+
+.illustration-dialog{width:96vw;max-width:1700px}
+.illustration-dialog .meuble-visuels{display:flex;flex-direction:column;align-items:stretch}
+.illustration-dialog .meuble-visuels>figure:first-child img{max-height:58vh;width:auto;max-width:100%;margin:auto}
+.illustration-dialog #meuble-elevation{overflow:auto}
+.illustration-dialog #meuble-elevation img{max-height:none;width:100%;height:auto;cursor:zoom-in}
+.illustration-dialog #meuble-elevation.zoomed img{width:220%;max-width:none;cursor:zoom-out}
+.schema-zoom{font:500 15px var(--sans);padding:10px 14px;border:1px solid var(--bordeaux);color:var(--bordeaux);background:var(--fond);cursor:pointer;margin:8px 0}
 </style>
 </head>
 <body>
@@ -1814,6 +1822,20 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  illustration.hidden = false;
  document.getElementById('meuble-elevation').hidden = false;
  illustrationDialog.append(illustration);
+ const schema = document.getElementById('meuble-elevation');
+ const zoomButton = document.createElement('button');
+ zoomButton.type = 'button';
+ zoomButton.className = 'schema-zoom';
+ zoomButton.textContent = 'Agrandir le schéma +';
+ zoomButton.setAttribute('aria-pressed', 'false');
+ schema.before(zoomButton);
+ function toggleSchemaZoom() {
+   const enlarged = schema.classList.toggle('zoomed');
+   zoomButton.setAttribute('aria-pressed', String(enlarged));
+   zoomButton.textContent = enlarged ? 'Réduire le schéma −' : 'Agrandir le schéma +';
+ }
+ zoomButton.addEventListener('click', toggleSchemaZoom);
+ schema.querySelector('img').addEventListener('click', toggleSchemaZoom);
  document.body.append(illustrationDialog);
  illustrationTrigger.addEventListener('click', () => illustrationDialog.showModal());
  illustrationDialog.querySelector('.close-illustration').addEventListener('click', () => illustrationDialog.close());
