@@ -1107,7 +1107,22 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
  #projects-back{border:0;background:none;font:500 15px var(--sans);cursor:pointer;padding:12px 0}
  .project-cover:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
  @media(max-width:768px){.sidebar{padding:10px 5vw 0}.sidebar-logo img{height:46px;width:72px}.sidebar-logo .metier strong{font-size:25px}.sidebar-logo .metier small{font-size:12px}.nav-list{gap:8px}.nav-btn{font-size:14px}.project-overview{grid-template-columns:1fr;gap:28px}.project-cover{grid-template-rows:auto auto auto auto}}
- </style>
+ 
+.illustration-dialog{margin:auto;width:min(1280px,94vw);max-height:92dvh;border:0;background:var(--fond);padding:24px;overflow:auto;color:var(--charbon)}
+.illustration-dialog::backdrop{background:rgba(44,37,32,.65)}
+.close-illustration{display:block;margin-left:auto;border:0;background:none;color:var(--bordeaux);font:500 16px var(--sans);padding:8px;cursor:pointer}
+.illustration-dialog .meuble-visuels{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;align-items:center}
+.illustration-dialog .meuble-visuels img{width:100%;height:auto;max-height:73dvh;object-fit:contain}
+.audience button{width:160px;box-sizing:border-box}
+#page-contact .contact-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr}
+#page-contact .contact-left{grid-column:1;grid-row:1;min-width:0}
+#page-contact .contact-right{grid-column:2;grid-row:1;min-width:0}
+.project-cover-image{position:relative}
+.project-cover-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.project-cover[data-project="1"] img{object-position:center 70%}
+@media(min-width:769px){#page-contact .contact-page{min-height:820px}#page-contact .contact-left{height:100%}}
+@media(max-width:768px){.illustration-dialog .meuble-visuels{grid-template-columns:1fr}.audience button{width:145px}}
+</style>
 </head>
 <body>
 
@@ -1117,7 +1132,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   <nav aria-label="Navigation principale" class="sidebar">
 <div class="sidebar-logo">
 <a aria-label="Retour à l'accueil" href="#" onclick="goTo('accueil'); return false;" style="display:block; cursor:pointer;">
-<img alt="Maisons N&amp;R" src="nr-signature.png"/>
+<img alt="Maisons N&amp;R" src="nr-logo-original.png"/>
 </a>
 <div class="metier"><strong>Clara Jouve</strong><small>Architecte d’intérieur</small></div>
 </div>
@@ -1275,7 +1290,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div class="projets-page-header">
 <h2 class="section-title">Projets</h2>
 </div>
-<div class="project-overview"><button type="button" class="project-cover" data-project="0"><span class="project-cover-image"><img alt="Maison de plain-pied, Domont — pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/></span><strong>Maison de plain-pied, Domont</strong><span>Rénovation complète · Projet de mémoire</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="1"><span class="project-cover-image"><img loading="lazy" decoding="async" alt="Vue générale du palier dans la teinte Ivoire" src="nr-images-etudes-3392086d512374.png"></span><strong>Étude colorimétrique, copropriété, Le Pecq</strong><span>Étude colorimétrique · Yvelines</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="2"><span class="project-cover-image"><img alt="Maison d'architecte, Maisons-Laffitte — salle de bain"  decoding="async" height="1254" loading="lazy" src="images/maisons-laffitte/salle-de-bain-1.jpg" width="1254"/></span><strong>Maison d'architecte, Maisons-Laffitte</strong><span>Rénovation &amp; agrandissement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="3"><span class="project-cover-image"><img alt="Studio parisien, Paris 15e — salon"  decoding="async" height="1236" loading="lazy" src="images/studio-paris/salon.jpg" width="1600"/></span><strong>Studio parisien, Paris 15e</strong><span>Conseil décoration</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="4"><span class="project-cover-image"><span class="cover-empty">Clichy</span></span><strong>Appartement sur plan, Clichy</strong><span>Rénovation complète · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="5"><span class="project-cover-image"><img alt="Maison avec écuries, Normandie — vue d'ensemble"  decoding="async" height="900" loading="lazy" src="images/normandie/vue-ensemble.jpg" width="1600"/></span><strong>Maison avec écuries, Normandie</strong><span>Conseil réagencement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="6"><span class="project-cover-image"><img alt="Proposition de rénovation, Maisons-Laffitte — projection 3D de la pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/maisons-laffitte-agence/piece-de-vie.jpg" width="1600"/></span><strong>Proposition de rénovation, en partenariat avec L'agence internationale — Maisons-Laffitte</strong><span>Projection 3D · Partenariat agence</span><span class="project-open">Voir le projet →</span></button></div><button id="projects-back" type="button" hidden>← Tous les projets</button><div class="projet-detail" id="projet-domont" tabindex="-1">
+<div class="project-overview"><button type="button" class="project-cover" data-project="0"><span class="project-cover-image"><img alt="Maison de plain-pied, Domont — pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/></span><strong>Maison de plain-pied, Domont</strong><span>Rénovation complète · Projet de mémoire</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="1"><span class="project-cover-image"><img loading="lazy" decoding="async" alt="Vue générale du palier dans la teinte Ivoire" src="nr-images-etudes-3392086d512374.png"></span><strong>Étude colorimétrique, copropriété, Le Pecq</strong><span>Étude colorimétrique · Yvelines</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="2"><span class="project-cover-image"><img alt="Maison d'architecte, Maisons-Laffitte — salle de bain"  decoding="async" height="1254" loading="lazy" src="images/maisons-laffitte/salle-de-bain-1.jpg" width="1254"/></span><strong>Maison d'architecte, Maisons-Laffitte</strong><span>Rénovation &amp; agrandissement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="3"><span class="project-cover-image"><img alt="Studio parisien, Paris 15e — salon"  decoding="async" height="1236" loading="lazy" src="images/studio-paris/salon.jpg" width="1600"/></span><strong>Studio parisien, Paris 15e</strong><span>Conseil décoration</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="4"><span class="project-cover-image"><img alt="Maison avec écuries, Normandie — vue d'ensemble"  decoding="async" height="900" loading="lazy" src="images/normandie/vue-ensemble.jpg" width="1600"/></span><strong>Maison avec écuries, Normandie</strong><span>Conseil réagencement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="5"><span class="project-cover-image"><img alt="Proposition de rénovation, Maisons-Laffitte — projection 3D de la pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/maisons-laffitte-agence/piece-de-vie.jpg" width="1600"/></span><strong>Proposition de rénovation, en partenariat avec L'agence internationale — Maisons-Laffitte</strong><span>Projection 3D · Partenariat agence</span><span class="project-open">Voir le projet →</span></button></div><button id="projects-back" type="button" hidden>← Tous les projets</button><div class="projet-detail" id="projet-domont" tabindex="-1">
 <div class="projet-visuel projet-carousel" data-carousel="">
 <div class="carousel-track">
 <img alt="Maison de plain-pied, Domont — pièce de vie" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/>
@@ -1320,16 +1335,6 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div class="spec"><span>Livraison</span><strong>Fév. 2026</strong></div>
 <div class="spec"><span>Budget</span><strong>1 500 €</strong></div>
 <div class="spec"><span>Prestation</span><strong>Conseil déco</strong></div>
-</div></div></div>
-</div>
-<div class="projet-detail">
-<div class="projet-visuel" style="background: #B0A898;">IV</div>
-<div class="projet-desc">
-<header><div class="projet-tag">Rénovation complète · En cours</div><h3>Appartement sur plan, Clichy</h3><p class="projet-meta">Clichy · depuis Avril 2026 · 177 m² · Travaux T1 2027</p></header><div class="project-story"><p>Acquis dans une optique d'investissement locatif saisonnier et de résidence secondaire, cet appartement sur plan fait l'objet d'une réflexion globale pour optimiser son attractivité, sa fonctionnalité et sa rentabilité. Ma mission : repenser entièrement l'agencement intérieur — circulations, valorisation de chaque mètre carré, rangements adaptés à la location courte durée.</p><p>J'accompagne les clients de la conception à la réalisation : élaboration des plans d'aménagement, définition des espaces, création des moodboards, sélection des matériaux, du mobilier et des finitions, jusqu'au suivi de chantier prévu en 2027 à l'issue de la construction de l'immeuble. Une approche globale pour garantir cohérence esthétique et qualité de l'expérience pour les futurs voyageurs.</p><div class="projet-specs">
-<div class="spec"><span>Surface</span><strong>177 m²</strong></div>
-<div class="spec"><span>Début</span><strong>Avril 2026</strong></div>
-<div class="spec"><span>Budget</span><strong>300 000 €</strong></div>
-<div class="spec"><span>Travaux prévus</span><strong>T1 2027</strong></div>
 </div></div></div>
 </div>
 <div class="projet-detail">
@@ -1799,15 +1804,21 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
   });
 }
 </script><script>
- const meubleToggle = document.querySelector('.meuble-toggle');
- const meubleElevation = document.getElementById('meuble-example');
+
+ const illustrationTrigger = document.querySelector('.meuble-toggle');
+ const illustration = document.getElementById('meuble-example');
+ const illustrationDialog = document.createElement('dialog');
+ illustrationDialog.className = 'illustration-dialog';
+ illustrationDialog.setAttribute('aria-label', 'Meuble d’entrée sur mesure');
+ illustrationDialog.innerHTML = '<button type="button" class="close-illustration">Fermer ×</button>';
+ illustration.hidden = false;
  document.getElementById('meuble-elevation').hidden = false;
- meubleToggle.addEventListener('click', () => {
-   meubleElevation.hidden = !meubleElevation.hidden;
-   meubleToggle.setAttribute('aria-expanded', String(!meubleElevation.hidden));
-   meubleToggle.textContent = meubleElevation.hidden ? 'Voir une illustration' : 'Masquer l’illustration';
- });
- </script><script>
+ illustrationDialog.append(illustration);
+ document.body.append(illustrationDialog);
+ illustrationTrigger.addEventListener('click', () => illustrationDialog.showModal());
+ illustrationDialog.querySelector('.close-illustration').addEventListener('click', () => illustrationDialog.close());
+ illustrationDialog.addEventListener('click', event => { if (event.target === illustrationDialog) illustrationDialog.close(); });
+</script><script>
  const overview = document.querySelector('.project-overview');
  const projectHeader = document.querySelector('.projets-page-header');
  const projectBack = document.querySelector('#projects-back');
