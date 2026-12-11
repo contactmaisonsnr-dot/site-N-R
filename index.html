@@ -1179,6 +1179,21 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   #page-apropos .ap-cards h4 { font-size: 24px !important; }
 }
 
+
+.illustration-dialog { width: min(1200px, 94vw); }
+.illustration-dialog .close-illustration { position: sticky; top: 0; z-index: 1; background: var(--fond); }
+.illustration-dialog .meuble-visuels:has(#meuble-elevation) {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+ align-items: start;
+}
+.illustration-dialog .schema-panel { min-width: 0; }
+.illustration-dialog .schema-zoom { margin: 0 0 12px; }
+.illustration-dialog.schema-expanded .meuble-visuels:has(#meuble-elevation) { grid-template-columns: minmax(0, 1fr); }
+.illustration-dialog.schema-expanded .meuble-visuels > figure:first-child { display: none; }
+@media (max-width: 768px) {
+ .illustration-dialog .meuble-visuels:has(#meuble-elevation) { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -1878,9 +1893,13 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  zoomButton.className = 'schema-zoom';
  zoomButton.textContent = 'Agrandir le schéma +';
  zoomButton.setAttribute('aria-pressed', 'false');
- schema.before(zoomButton);
+ const panel = document.createElement('div');
+ panel.className = 'schema-panel';
+ schema.before(panel);
+ panel.append(zoomButton, schema);
  function toggleSchemaZoom() {
    const enlarged = schema.classList.toggle('zoomed');
+   illustrationDialog.classList.toggle('schema-expanded', enlarged);
    zoomButton.setAttribute('aria-pressed', String(enlarged));
    zoomButton.textContent = enlarged ? 'Réduire le schéma −' : 'Agrandir le schéma +';
  }
@@ -1937,6 +1956,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
