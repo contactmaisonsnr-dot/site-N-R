@@ -1079,6 +1079,34 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
  }
  @keyframes meuble-glisse{from{transform:translateX(15%)}to{transform:translateX(0)}}
  @keyframes meuble-revele{from{opacity:0;transform:translateX(9px);clip-path:inset(0 100% 0 0)}to{opacity:1;transform:translateX(0);clip-path:inset(0)}}
+ 
+ .sidebar{padding:16px max(5vw,calc((100vw - 1300px)/2));gap:36px}
+ .sidebar-logo img{width:94px;height:62px}
+ .sidebar-logo .metier strong{font-size:30px}
+ .sidebar-logo .metier small{font-size:14px}
+ .nav-list{gap:clamp(16px,2.4vw,36px)}
+ .nav-btn{font-size:16px}
+ .nav-btn:focus:not(:focus-visible),.sidebar-logo a:focus:not(:focus-visible){outline:none}
+ .cover{max-width:1450px;padding-top:clamp(25px,3vw,54px);gap:3vw}
+ #page-apropos{width:min(100%,1120px);margin:auto;padding:clamp(18px,4vw,56px) clamp(18px,4vw,46px)}
+ #page-apropos>.values+div,#page-apropos>.ap-intro~div{padding-inline:0!important}
+ #page-apropos p{font-size:18px!important}
+ #page-apropos .ap-intro>div:nth-child(2){padding:clamp(22px,3vw,42px)!important}
+ #page-apropos .ap-intro{min-height:0!important}
+ #page-apropos .ap-intro img{display:block;max-height:490px}
+ #page-apropos .ap-parcours-inner>div:first-child{grid-template-columns:1fr 1.3fr}
+ #page-projets [hidden],#meuble-example[hidden]{display:none!important}
+ .projets-page{max-width:1360px}
+ .project-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 24px}
+ .project-cover{display:grid;align-content:start;grid-template-rows:auto minmax(2.4em,auto) auto auto;gap:6px;border:0;background:none;color:var(--charbon);font:400 14px/1.5 var(--sans);text-align:left;cursor:pointer}
+ .project-cover-image{display:grid;place-items:center;aspect-ratio:1.55;background:#eee8dd;overflow:hidden}
+ .project-cover-image img{display:block;width:100%;height:100%;object-fit:cover}
+ .project-cover strong{font:500 24px/1.2 var(--serif);margin-top:5px}
+ .cover-empty{font:italic 35px var(--serif)}
+ .project-open,#projects-back{color:var(--bordeaux);text-decoration:underline;text-underline-offset:4px}
+ #projects-back{border:0;background:none;font:500 15px var(--sans);cursor:pointer;padding:12px 0}
+ .project-cover:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px}
+ @media(max-width:768px){.sidebar{padding:10px 5vw 0}.sidebar-logo img{height:46px;width:72px}.sidebar-logo .metier strong{font-size:25px}.sidebar-logo .metier small{font-size:12px}.nav-list{gap:8px}.nav-btn{font-size:14px}.project-overview{grid-template-columns:1fr;gap:28px}.project-cover{grid-template-rows:auto auto auto auto}}
  </style>
 </head>
 <body>
@@ -1145,13 +1173,14 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div class="presta-num">II</div>
 <h3>Sur-mesure</h3>
 <p>Mobilier, agencement, matériaux : chaque élément est pensé et dessiné spécifiquement pour votre espace et votre usage.</p>
- <figure class="sur-mesure-example">
+ <button type="button" class="meuble-toggle" aria-expanded="false" aria-controls="meuble-example">Voir une illustration</button>
+<figure class="sur-mesure-example" id="meuble-example" hidden>
    <div class="meuble-visuels">
      <figure><img loading="lazy" decoding="async" alt="Rendu du meuble en noyer européen" src="nr-images-etudes-6e73d14e955193.png"><figcaption>Rendu en noyer européen</figcaption></figure>
      <figure id="meuble-elevation" hidden><img loading="lazy" decoding="async" alt="Élévation du meuble d’entrée" src="nr-images-etudes-03687990a7d48f.png"><figcaption>Élévation du meuble</figcaption></figure>
    </div>
    <figcaption>Meuble d’entrée sur mesure</figcaption>
-   <button type="button" class="meuble-toggle" aria-expanded="false" aria-controls="meuble-elevation">Voir le dessin et le rendu</button>
+   
  </figure>
 </div>
 <div class="presta-card">
@@ -1246,7 +1275,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div class="projets-page-header">
 <h2 class="section-title">Projets</h2>
 </div>
-<div class="projet-detail" id="projet-domont" tabindex="-1">
+<div class="project-overview"><button type="button" class="project-cover" data-project="0"><span class="project-cover-image"><img alt="Maison de plain-pied, Domont — pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/></span><strong>Maison de plain-pied, Domont</strong><span>Rénovation complète · Projet de mémoire</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="1"><span class="project-cover-image"><img loading="lazy" decoding="async" alt="Vue générale du palier dans la teinte Ivoire" src="nr-images-etudes-3392086d512374.png"></span><strong>Étude colorimétrique, copropriété, Le Pecq</strong><span>Étude colorimétrique · Yvelines</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="2"><span class="project-cover-image"><img alt="Maison d'architecte, Maisons-Laffitte — salle de bain"  decoding="async" height="1254" loading="lazy" src="images/maisons-laffitte/salle-de-bain-1.jpg" width="1254"/></span><strong>Maison d'architecte, Maisons-Laffitte</strong><span>Rénovation &amp; agrandissement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="3"><span class="project-cover-image"><img alt="Studio parisien, Paris 15e — salon"  decoding="async" height="1236" loading="lazy" src="images/studio-paris/salon.jpg" width="1600"/></span><strong>Studio parisien, Paris 15e</strong><span>Conseil décoration</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="4"><span class="project-cover-image"><span class="cover-empty">Clichy</span></span><strong>Appartement sur plan, Clichy</strong><span>Rénovation complète · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="5"><span class="project-cover-image"><img alt="Maison avec écuries, Normandie — vue d'ensemble"  decoding="async" height="900" loading="lazy" src="images/normandie/vue-ensemble.jpg" width="1600"/></span><strong>Maison avec écuries, Normandie</strong><span>Conseil réagencement · En cours</span><span class="project-open">Voir le projet →</span></button><button type="button" class="project-cover" data-project="6"><span class="project-cover-image"><img alt="Proposition de rénovation, Maisons-Laffitte — projection 3D de la pièce de vie"  decoding="async" height="1236" loading="lazy" src="images/maisons-laffitte-agence/piece-de-vie.jpg" width="1600"/></span><strong>Proposition de rénovation, en partenariat avec L'agence internationale — Maisons-Laffitte</strong><span>Projection 3D · Partenariat agence</span><span class="project-open">Voir le projet →</span></button></div><button id="projects-back" type="button" hidden>← Tous les projets</button><div class="projet-detail" id="projet-domont" tabindex="-1">
 <div class="projet-visuel projet-carousel" data-carousel="">
 <div class="carousel-track">
 <img alt="Maison de plain-pied, Domont — pièce de vie" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/piece-de-vie.jpg" width="1600"/>
@@ -1766,19 +1795,51 @@ for (const button of profileButtons) {
 for (const link of document.querySelectorAll('.featured-link, .featured-caption')) {
   link.addEventListener('click', event => {
     event.preventDefault();
-    goTo('projets');
-    const project = document.getElementById('projet-domont');
-    project.focus({preventScroll:true});
-    project.scrollIntoView({block:'start',behavior:'instant'});
+    showProject(0);
   });
 }
 </script><script>
  const meubleToggle = document.querySelector('.meuble-toggle');
- const meubleElevation = document.getElementById('meuble-elevation');
+ const meubleElevation = document.getElementById('meuble-example');
+ document.getElementById('meuble-elevation').hidden = false;
  meubleToggle.addEventListener('click', () => {
    meubleElevation.hidden = !meubleElevation.hidden;
    meubleToggle.setAttribute('aria-expanded', String(!meubleElevation.hidden));
-   meubleToggle.textContent = meubleElevation.hidden ? 'Voir le dessin et le rendu' : 'Masquer le dessin';
+   meubleToggle.textContent = meubleElevation.hidden ? 'Voir une illustration' : 'Masquer l’illustration';
  });
+ </script><script>
+ const overview = document.querySelector('.project-overview');
+ const projectHeader = document.querySelector('.projets-page-header');
+ const projectBack = document.querySelector('#projects-back');
+ const projectSheets = [...document.querySelectorAll('#page-projets .projet-detail')];
+ let projectChoice, overviewScroll = 0;
+ const projectScrollArea = () => innerWidth <= 768 ? document.scrollingElement : document.querySelector('.main');
+ function showProject(index) {
+   goTo('projets');
+   overview.hidden = projectHeader.hidden = true;
+   projectBack.hidden = false;
+   projectSheets.forEach((sheet, i) => { sheet.hidden = i !== index; });
+   projectScrollArea().scrollTo({top:0, behavior:'instant'});
+   projectBack.focus({preventScroll:true});
+ }
+ function showProjectOverview() {
+   overview.hidden = projectHeader.hidden = false;
+   projectBack.hidden = true;
+   projectSheets.forEach(sheet => { sheet.hidden = true; });
+ }
+ for (const button of overview.querySelectorAll('button')) {
+   button.addEventListener('click', () => {
+     projectChoice = button;
+     overviewScroll = projectScrollArea().scrollTop;
+     showProject(Number(button.dataset.project));
+   });
+ }
+ projectBack.addEventListener('click', () => {
+   showProjectOverview();
+   projectScrollArea().scrollTo({top:overviewScroll, behavior:'instant'});
+   projectChoice?.focus({preventScroll:true});
+ });
+ document.querySelector('[data-page="projets"] button').addEventListener('click', showProjectOverview);
+ showProjectOverview();
  </script></body>
 </html>
