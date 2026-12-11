@@ -1132,9 +1132,9 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 .schema-zoom{font:500 15px var(--sans);padding:10px 14px;border:1px solid var(--bordeaux);color:var(--bordeaux);background:var(--fond);cursor:pointer;margin:8px 0}
 
 #page-projets .pair>div{align-items:stretch}
-#page-projets .pair>div>img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+#page-projets .pair>div>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center}
 .pecq-variants>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-.pecq-variants img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center}
+.pecq-variants img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:center}
 .pecq-variants figcaption{font:400 14px/1.5 var(--sans);padding:10px 0}
 @media(max-width:768px){.pecq-variants>div{grid-template-columns:1fr;gap:22px}.pecq-variants img{aspect-ratio:3/4}}
 
@@ -1713,7 +1713,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 </div>
 
 <script>
-  function goTo(page) {
+  function goTo(page, scrollBehavior = "smooth") {
     history.replaceState(null, '', '#' + page);
     document.querySelectorAll('.nav-item').forEach(item => {
       const isTarget = item.dataset.page === page;
@@ -1725,9 +1725,9 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
       p.classList.toggle('active', p.id === 'page-' + page);
     });
     if (window.innerWidth <= 768) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior });
     } else {
-      document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('main-content').scrollTo({ top: 0, behavior: scrollBehavior });
     }
   }
 
@@ -1898,7 +1898,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  let projectChoice, overviewScroll = 0;
  const projectScrollArea = () => innerWidth <= 768 ? document.scrollingElement : document.querySelector('.main');
  function showProject(index) {
-   goTo('projets');
+   goTo('projets', 'instant');
    history.replaceState(null, '', '#projets/' + projectSheets[index].id);
    overview.hidden = projectHeader.hidden = true;
    projectBack.hidden = false;
@@ -1937,6 +1937,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
