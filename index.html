@@ -1829,7 +1829,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  illustration.hidden = false;
  document.getElementById('meuble-elevation').hidden = false;
  illustrationDialog.append(illustration);
- const schema = document.getElementById('meuble-elevation');
+ const schema = illustration.querySelector('#meuble-elevation');
  const zoomButton = document.createElement('button');
  zoomButton.type = 'button';
  zoomButton.className = 'schema-zoom';
