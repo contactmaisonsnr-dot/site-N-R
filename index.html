@@ -1325,6 +1325,19 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 @media (prefers-reduced-motion: reduce) {
   #page-accueil .lead-photo .carousel-arrow svg { transition: none; }
 }
+#page-accueil .lead-photo figcaption {
+  display:block;
+  padding: clamp(40px,6vw,85px) 5vw 48px;
+  background:linear-gradient(transparent,rgba(21,17,14,.86) 78%);
+}
+#page-accueil .lead-photo .hero {padding:0;text-align:left;background:none;min-height:0;}
+#page-accueil .lead-photo .hero :is(h1,em,.hero-eyebrow) {color:white;}
+#page-accueil .lead-photo .hero h1 {margin:0 0 12px;font-size:clamp(32px,4vw,64px);line-height:1.04;}
+#page-accueil .lead-photo .hero-eyebrow {margin:0 0 8px;}
+#page-accueil .featured-caption {font:500 16px/1.4 var(--sans);}
+#page-accueil .lead-photo figcaption > span {display:block;}
+#page-accueil .lead-photo .carousel-dots {bottom:8px;}
+@media(max-width:768px){#page-accueil .lead-photo .projet-carousel{min-height:460px;}}
 </style>
 </head>
 <body>
@@ -1364,10 +1377,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <main class="main" id="main-content">
 <!-- ══ ACCUEIL ══ -->
 <div class="page active" id="page-accueil">
-<section class="cover"><div class="hero">
-<p class="hero-eyebrow">Architecte d'intérieur · Yvelines &amp; Ouest parisien</p>
-<h1>Chaque espace<br/>mérite une <em>histoire</em></h1>
-</div><figure class="lead-photo"><div class="projet-visuel projet-carousel" data-carousel="">
+<section class="cover"><figure class="lead-photo"><div class="projet-visuel projet-carousel" data-carousel="">
 <div class="carousel-track">
 <img alt="Maison de plain-pied, Domont — pièce de vie" class="carousel-slide" decoding="async" height="1236" loading="eager" src="images/domont/piece-de-vie.jpg" width="1600"/>
 <img alt="Maison de plain-pied, Domont — cuisine" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/cuisine.jpg" width="1600"/>
@@ -1377,9 +1387,12 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <button aria-label="Photo précédente" class="carousel-arrow carousel-prev" type="button"><svg aria-hidden="true" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M35 12H3m0 0 8-8M3 12l8 8"/></svg></button>
 <button aria-label="Photo suivante" class="carousel-arrow carousel-next" type="button"><svg aria-hidden="true" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 12h32m0 0-8-8m8 8-8 8"/></svg></button>
 <div class="carousel-dots"></div>
-</div><figcaption><a class="featured-caption" href="#projet-domont">Domont — Maison de plain-pied →</a> <span>Projet de mémoire · Rénovation complète</span></figcaption></figure></section>
+</div><figcaption><div class="hero">
+<p class="hero-eyebrow">Architecte d'intérieur · Yvelines &amp; Ouest parisien</p>
+<h1>Chaque espace<br/>mérite une <em>histoire</em></h1>
+</div><a class="featured-caption" href="#projet-domont">Domont — Maison de plain-pied →</a> <span>Projet de mémoire · Rénovation complète</span></figcaption></figure></section>
 <div class="prestations">
-<p class="section-label">Ce que je fais</p>
+
 <h2 class="section-title">Mes prestations</h2><p class="hero-desc" style="max-width: 620px;">Je vous accompagne à Maisons-Laffitte et dans l’Ouest parisien pour repenser une circulation, dessiner un rangement sur mesure, choisir des matériaux ou meubler un intérieur.</p>
 <div class="presta-grid">
 <div class="presta-card">
@@ -1418,7 +1431,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <div style="background:var(--charbon); display:flex; flex-direction:column; justify-content:center; padding:4rem; position:relative; overflow:hidden;">
 <div style="position:absolute; right:-40px; bottom:-40px; width:260px; height:260px; border:0.5px solid rgba(134,123,24,0.12); border-radius:50%; pointer-events:none;"></div>
 <p style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--or); margin-bottom:1.5rem;">Clara Jouve</p>
-<h2 style="font-family:var(--serif); font-size:clamp(28px,3vw,40px); font-weight:300; color:var(--creme); line-height:1.2; margin-bottom:1.75rem;">Chaque lieu est<br/>une histoire<br/><em style="font-style:italic; color:var(--or);">à révéler</em></h2>
+<h2 style="font-family:var(--serif); font-size:clamp(28px,3vw,40px); font-weight:300; color:var(--creme); line-height:1.2; margin-bottom:1.75rem;">Du dessin à<br/>l’<em style="font-style:italic; color:var(--or);">architecture d’intérieur</em></h2>
 <p style="font-size:13px; font-weight:300; color:rgba(237,230,212,0.65); line-height:1.9; max-width:380px;">Architecte d'intérieur diplômée depuis 2025, je conçois des espaces pensés pour susciter l'émotion, le bien-être et une vraie qualité de vie au quotidien — pour les particuliers comme pour les professionnels.</p>
 </div>
 </div>
@@ -2074,6 +2087,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
