@@ -1290,6 +1290,41 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 #page-accueil .prestations > .hero-desc {text-wrap:balance}
 @media(max-width:768px){#page-accueil .lead-photo figcaption {grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#page-accueil .lead-photo .carousel-arrow span {transition:none}}
+/* Commandes latérales du diaporama d’accueil */
+#page-accueil .lead-photo .carousel-arrow {
+  top: 24%;
+  bottom: 24%;
+  width: min(13%, 160px);
+  height: auto;
+  transform: none;
+  border-radius: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+#page-accueil .lead-photo .carousel-prev { left: 0; }
+#page-accueil .lead-photo .carousel-next { right: 0; }
+#page-accueil .lead-photo .carousel-arrow svg {
+  width: 38px;
+  height: 24px;
+  filter: drop-shadow(0 1px 3px #241c16);
+}
+@media (hover: hover) and (pointer: fine) {
+  #page-accueil .lead-photo .carousel-arrow svg {
+    opacity: 0;
+    transform: translateX(var(--arrow-offset));
+    transition: opacity .24s ease, transform .24s ease;
+  }
+  #page-accueil .lead-photo .carousel-prev { --arrow-offset: -10px; }
+  #page-accueil .lead-photo .carousel-next { --arrow-offset: 10px; }
+  #page-accueil .lead-photo .carousel-arrow:is(:hover, :focus-visible) svg {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-accueil .lead-photo .carousel-arrow svg { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -1339,8 +1374,8 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <img alt="Maison de plain-pied, Domont — bureau" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/bureau.jpg" width="1600"/>
 </div>
 <a class="featured-link" href="#projet-domont" aria-label="Voir le projet Domont"></a>
-<button aria-label="Photo précédente" class="carousel-arrow carousel-prev" type="button"><span aria-hidden="true">←</span></button>
-<button aria-label="Photo suivante" class="carousel-arrow carousel-next" type="button"><span aria-hidden="true">→</span></button>
+<button aria-label="Photo précédente" class="carousel-arrow carousel-prev" type="button"><svg aria-hidden="true" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M35 12H3m0 0 8-8M3 12l8 8"/></svg></button>
+<button aria-label="Photo suivante" class="carousel-arrow carousel-next" type="button"><svg aria-hidden="true" viewBox="0 0 38 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 12h32m0 0-8-8m8 8-8 8"/></svg></button>
 <div class="carousel-dots"></div>
 </div><figcaption><a class="featured-caption" href="#projet-domont">Domont — Maison de plain-pied →</a> <span>Projet de mémoire · Rénovation complète</span></figcaption></figure></section>
 <div class="prestations">
@@ -2039,6 +2074,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
