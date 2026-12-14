@@ -1274,11 +1274,15 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   border:0; padding-bottom:24px;
 }
 .site:has(#page-accueil.active) .sidebar :is(.nav-btn,.metier strong,.metier small) {color:white!important}
+#page-accueil .lead-photo .carousel-dots { gap:0; }
 #page-accueil .lead-photo .carousel-dot {
-  width:40px;height:40px;border:0;border-radius:0;background:transparent;
-  font:500 14px/1 var(--sans);color:white;text-shadow:0 1px 3px #211b17;
+  display:grid;place-items:center;width:24px;height:32px;padding:0;border:0;background:transparent;
 }
-#page-accueil .lead-photo .carousel-dot.active {text-decoration:underline;text-underline-offset:6px}
+#page-accueil .lead-photo .carousel-dot::before {
+  content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);
+}
+#page-accueil .lead-photo .carousel-dot.active::before {background:white}
+.sidebar-logo a.metier {text-decoration:none}
 #page-accueil .lead-photo .carousel-arrow span {display:inline-block;transition:translate .22s ease}
 #page-accueil .carousel-next:is(:hover,:focus-visible,:active) span {translate:5px 0}
 #page-accueil .carousel-prev:is(:hover,:focus-visible,:active) span {translate:-5px 0}
@@ -1298,7 +1302,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <a aria-label="Retour à l'accueil" href="#" onclick="goTo('accueil'); return false;" style="display:block; cursor:pointer;">
 <img alt="Maisons N&amp;R" src="nr-logo-original.png"/>
 </a>
-<div class="metier"><strong>Clara Jouve</strong><small>Architecte d’intérieur</small></div>
+<a class="metier" href="#accueil" onclick="goTo('accueil'); return false;"><strong>Clara Jouve</strong><small>Architecte d’intérieur</small></a>
 </div>
 <ul class="nav-list" role="list">
 <li class="nav-item active" data-page="accueil">
@@ -1863,7 +1867,6 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
-      if (carousel.closest('.lead-photo')) dot.textContent = String(i + 1).padStart(2, '0');
       dot.setAttribute('aria-label', 'Aller à la photo ' + (i + 1));
       dot.addEventListener('click', e => { e.stopPropagation(); goToSlide(i); });
       dotsWrap.appendChild(dot);
@@ -2036,6 +2039,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
