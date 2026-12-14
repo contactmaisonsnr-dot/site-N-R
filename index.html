@@ -1928,6 +1928,31 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
       dots.forEach((d, di) => d.classList.toggle('active', di === index));
     }
 
+    if (carousel.closest('.lead-photo')) {
+      let start = null;
+      let suppressClickUntil = 0;
+      carousel.style.touchAction = 'pan-y pinch-zoom';
+      carousel.addEventListener('touchstart', event => {
+        start = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      carousel.addEventListener('touchend', event => {
+        if (!start || !event.changedTouches.length) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        start = null;
+        if (Math.abs(horizontal) < 40 || Math.abs(horizontal) < Math.abs(vertical) * 1.3) return;
+        suppressClickUntil = Date.now() + 500;
+        goToSlide(index + (horizontal < 0 ? 1 : -1));
+      }, { passive: true });
+      carousel.addEventListener('touchcancel', () => { start = null; }, { passive: true });
+      carousel.addEventListener('click', event => {
+        if (Date.now() < suppressClickUntil) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+    }
     carousel.querySelector('.carousel-prev').addEventListener('click', e => {
       e.stopPropagation();
       goToSlide(index - 1);
