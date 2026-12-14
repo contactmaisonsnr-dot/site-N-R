@@ -1338,6 +1338,31 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 #page-accueil .lead-photo figcaption > span {display:block;}
 #page-accueil .lead-photo .carousel-dots {bottom:8px;}
 @media(max-width:768px){#page-accueil .lead-photo .projet-carousel{min-height:460px;}}
+
+/* Introduction À propos sur téléphone */
+@media (max-width: 768px) {
+  #page-apropos .ap-intro > div:nth-child(2) { padding:28px 6vw 30px!important; }
+  #page-apropos .ap-intro > div:nth-child(2) > div { display:none; }
+  #page-apropos .ap-intro > div:nth-child(2) > p:first-of-type {
+    font-size:11px!important;
+    letter-spacing:.08em!important;
+    line-height:1.4!important;
+    margin-bottom:14px!important;
+  }
+  #page-apropos .ap-intro h2 {
+    font-size:30px!important;
+    line-height:1.18!important;
+    margin-bottom:18px!important;
+  }
+  #page-apropos .ap-intro h2 em { font-style:normal!important; }
+  #page-apropos .ap-intro > div:nth-child(2) > p:last-of-type {
+    font-size:17px!important;
+    line-height:1.6!important;
+    letter-spacing:normal!important;
+    max-width:none!important;
+    margin:0!important;
+  }
+}
 </style>
 </head>
 <body>
