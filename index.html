@@ -1266,6 +1266,26 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   #page-accueil .lead-photo .rotation { grid-area: 1 / 2 / 3 / 3; }
   #page-accueil .lead-photo .carousel-dots { bottom: 100px; }
 }
+
+/* Navigation superposée à la photographie d'accueil */
+.site:has(#page-accueil.active) > .sidebar {
+  position:absolute; inset:0 0 auto; z-index:5;
+  background:linear-gradient(to bottom,rgba(26,22,17,.83),rgba(26,22,17,.6) 65%,transparent);
+  border:0; padding-bottom:24px;
+}
+.site:has(#page-accueil.active) .sidebar :is(.nav-btn,.metier strong,.metier small) {color:white!important}
+#page-accueil .lead-photo .carousel-dot {
+  width:40px;height:40px;border:0;border-radius:0;background:transparent;
+  font:500 14px/1 var(--sans);color:white;text-shadow:0 1px 3px #211b17;
+}
+#page-accueil .lead-photo .carousel-dot.active {text-decoration:underline;text-underline-offset:6px}
+#page-accueil .lead-photo .carousel-arrow span {display:inline-block;transition:translate .22s ease}
+#page-accueil .carousel-next:is(:hover,:focus-visible,:active) span {translate:5px 0}
+#page-accueil .carousel-prev:is(:hover,:focus-visible,:active) span {translate:-5px 0}
+#page-accueil .prestations > :is(.section-title,.section-label,.hero-desc) {text-align:center;margin-inline:auto}
+#page-accueil .prestations > .hero-desc {text-wrap:balance}
+@media(max-width:768px){#page-accueil .lead-photo figcaption {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#page-accueil .lead-photo .carousel-arrow span {transition:none}}
 </style>
 </head>
 <body>
@@ -1315,10 +1335,10 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <img alt="Maison de plain-pied, Domont — bureau" class="carousel-slide" decoding="async" height="1236" loading="lazy" src="images/domont/bureau.jpg" width="1600"/>
 </div>
 <a class="featured-link" href="#projet-domont" aria-label="Voir le projet Domont"></a>
-<button aria-label="Photo précédente" class="carousel-arrow carousel-prev" type="button">‹</button>
-<button aria-label="Photo suivante" class="carousel-arrow carousel-next" type="button">›</button>
+<button aria-label="Photo précédente" class="carousel-arrow carousel-prev" type="button"><span aria-hidden="true">←</span></button>
+<button aria-label="Photo suivante" class="carousel-arrow carousel-next" type="button"><span aria-hidden="true">→</span></button>
 <div class="carousel-dots"></div>
-</div><figcaption><a class="featured-caption" href="#projet-domont">Domont — Maison de plain-pied →</a> <span>Projet de mémoire · Rénovation complète</span><button class="rotation" type="button">Pause</button></figcaption></figure></section>
+</div><figcaption><a class="featured-caption" href="#projet-domont">Domont — Maison de plain-pied →</a> <span>Projet de mémoire · Rénovation complète</span></figcaption></figure></section>
 <div class="prestations">
 <p class="section-label">Ce que je fais</p>
 <h2 class="section-title">Mes prestations</h2><p class="hero-desc" style="max-width: 620px;">Je vous accompagne à Maisons-Laffitte et dans l’Ouest parisien pour repenser une circulation, dessiner un rangement sur mesure, choisir des matériaux ou meubler un intérieur.</p>
@@ -1843,6 +1863,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      if (carousel.closest('.lead-photo')) dot.textContent = String(i + 1).padStart(2, '0');
       dot.setAttribute('aria-label', 'Aller à la photo ' + (i + 1));
       dot.addEventListener('click', e => { e.stopPropagation(); goToSlide(i); });
       dotsWrap.appendChild(dot);
@@ -1915,20 +1936,7 @@ function openProject(index) {
   document.querySelectorAll('#page-projets .projet-detail')[index]?.scrollIntoView({block:'start'});
 }
 </script><script>
-const featured = document.querySelector('.lead-photo');
-const pause = featured.querySelector('.rotation');
-let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-function showPlayback() {
-  pause.textContent = playing ? 'Pause' : 'Lecture';
-  pause.setAttribute('aria-label', playing ? 'Mettre le diaporama en pause' : 'Lancer le diaporama');
-}
-pause.addEventListener('click', () => { playing = !playing; showPlayback(); });
-featured.querySelector('[data-carousel]').addEventListener('pointerdown', () => { playing=false; showPlayback(); });
-showPlayback();
-setInterval(() => {
-  if (playing && !document.hidden && featured.offsetWidth && !featured.matches(':hover, :focus-within'))
-    featured.querySelector('.carousel-next').click();
-}, 6500);
+
 </script><script>
 const profileButtons = document.querySelectorAll('.audience button');
 for (const button of profileButtons) {
@@ -2028,6 +2036,7 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  window.addEventListener('hashchange', restorePage);
  </script></body>
 </html>
+
 
 
 
