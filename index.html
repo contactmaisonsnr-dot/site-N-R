@@ -1419,21 +1419,18 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   }
 }
 
-/* Histoire regroupée pour garder le titre et le récit proches */
-@media(min-width:769px) {
-  #page-apropos .ap-parcours-inner > div:first-child {
-    display:block;
-    max-width:760px;
-    padding:12px 0 42px;
-    margin:0;
-  }
-  #page-apropos .ap-parcours-inner > div:first-child h2 {
-    margin-bottom:18px!important;
-  }
-  #page-apropos .ap-parcours-inner > div:first-child p {
-    max-width:65ch!important;
-    margin:0;
-  }
+/* Biographie et chronologie partagent les axes du portrait. */
+#page-apropos .bio-story h2 {margin:0 0 18px;font:400 clamp(27px,2.1vw,38px)/1.16 var(--serif);text-wrap:balance}
+#page-apropos .bio-story p {max-width:48ch;margin:0}
+#page-apropos .bio-spread h3 {font:400 32px/1.2 var(--serif);margin:0 0 24px}
+@media(min-width:901px){
+  #page-apropos .bio-spread {display:grid;grid-template-columns:45% 55%;align-items:start}
+  #page-apropos .bio-story {padding-right:clamp(36px,6vw,112px)}
+  #page-apropos .bio-career {padding-left:clamp(36px,5vw,88px)}
+}
+@media(max-width:900px){
+  #page-apropos .bio-career {margin-top:42px}
+  #page-apropos .bio-spread h3 {font-size:28px;margin-bottom:16px}
 }
 </style>
 </head>
@@ -1536,14 +1533,10 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 
 <!-- BLOC PARCOURS : storytelling horizontal -->
 <div style="padding:4.5rem 4rem; background:var(--fond);">
-<p class="section-label">Mon histoire</p>
-<div class="ap-parcours-inner" style="display:grid; grid-template-columns:1fr 2fr; gap:4rem; margin-top:2rem; align-items:start;">
-<div>
-<h2 style="font-family:var(--serif); font-size:28px; font-weight:300; color:var(--charbon); line-height:1.3; margin-bottom:1.25rem;">Un parcours atypique,<br/>un fil conducteur :<br/><em style="font-style:italic; color:var(--or);">la recherche de sens</em></h2>
-<p style="font-size:13px; font-weight:300; color:var(--gris); line-height:1.9;">Depuis l'enfance, je dessinais des espaces imaginaires et repensais les pièces autour de moi.</p>
-</div>
-
-<h2 class="career-title">Mon parcours</h2><div class="ap-cards" style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(44,37,32,0.1);">
+<div class="bio-spread"><section class="bio-story"><h3>Mon histoire</h3>
+<h2>Un parcours atypique, un fil conducteur : <em>la recherche de sens</em></h2>
+<p>Depuis l'enfance, je dessinais des espaces imaginaires et repensais les pièces autour de moi.</p></section>
+<section class="bio-career"><h3>Mon parcours</h3><div class="ap-cards" style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(44,37,32,0.1);">
 <div style="background:var(--fond); padding:1.75rem;">
 <div style="display:flex; align-items:baseline; gap:0.75rem; margin-bottom:0.6rem;">
 <span style="font-family:var(--serif); font-size:13px; font-weight:400; color:var(--bordeaux);">2024–2025</span>
@@ -1588,7 +1581,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <h4 style="font-family:var(--serif); font-size:16px; font-weight:400; color:var(--creme); margin-bottom:4px;">Bachelor Marketing International &amp; Master Marketing en alternance</h4>
 <p style="font-size:12px; font-weight:300; color:rgba(237,230,212,0.6); line-height:1.7;">Des études ouvertes sur le monde, ponctuées d'un séjour à Buenos Aires. Une double formation qui m'a donné un œil analytique, critique et marketing sur chacun de mes projets — comprendre une cible, construire une identité, valoriser un espace.</p>
 </div>
-</div>
+</div></section>
 
 </div>
 </div>
