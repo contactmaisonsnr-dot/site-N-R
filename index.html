@@ -1419,18 +1419,21 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
   }
 }
 
-/* Biographie et chronologie partagent les axes du portrait. */
-#page-apropos .bio-story h2 {margin:0 0 18px;font:400 clamp(27px,2.1vw,38px)/1.16 var(--serif);text-wrap:balance}
-#page-apropos .bio-story p {max-width:48ch;margin:0}
+/* Introduction puis parcours réparti sur la largeur. */
+#page-apropos .bio-story h2 {margin:0;font:400 clamp(27px,2.1vw,38px)/1.2 var(--serif);text-wrap:balance}
+#page-apropos .bio-story p {max-width:56ch;margin:0}
 #page-apropos .bio-spread h3 {font:400 32px/1.2 var(--serif);margin:0 0 24px}
+#page-apropos .bio-career {margin-top:48px}
 @media(min-width:901px){
-  #page-apropos .bio-spread {display:grid;grid-template-columns:45% 55%;align-items:start}
-  #page-apropos .bio-story {padding-right:clamp(36px,6vw,112px)}
-  #page-apropos .bio-career {padding-left:clamp(36px,5vw,88px)}
+ #page-apropos .bio-story {display:grid;grid-template-columns:1fr 1fr;gap:18px 6vw;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--filet)}
+ #page-apropos .bio-story h3 {grid-column:1/-1;margin-bottom:0}
+ #page-apropos .bio-career .ap-cards {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 6vw!important}
+ #page-apropos .bio-career .ap-cards>div {margin:0;align-content:start}
+ #page-apropos .bio-career .ap-cards>div:last-child:nth-child(odd) {grid-column:1/-1}
 }
 @media(max-width:900px){
-  #page-apropos .bio-career {margin-top:42px}
-  #page-apropos .bio-spread h3 {font-size:28px;margin-bottom:16px}
+ #page-apropos .bio-story h2 {margin-bottom:18px}
+ #page-apropos .bio-spread h3 {font-size:28px;margin-bottom:16px}
 }
 </style>
 </head>
