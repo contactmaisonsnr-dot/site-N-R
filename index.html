@@ -1418,6 +1418,23 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
     grid-template-columns:minmax(120px,1fr) 4fr;
   }
 }
+
+/* Histoire regroupée pour garder le titre et le récit proches */
+@media(min-width:769px) {
+  #page-apropos .ap-parcours-inner > div:first-child {
+    display:block;
+    max-width:760px;
+    padding:12px 0 42px;
+    margin:0;
+  }
+  #page-apropos .ap-parcours-inner > div:first-child h2 {
+    margin-bottom:18px!important;
+  }
+  #page-apropos .ap-parcours-inner > div:first-child p {
+    max-width:65ch!important;
+    margin:0;
+  }
+}
 </style>
 </head>
 <body>
