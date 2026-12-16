@@ -1971,7 +1971,10 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 
 <script>
   function goTo(page, scrollBehavior = "smooth") {
-    history.replaceState(null, '', '#' + page);
+    navigateTo('#' + page, scrollBehavior);
+  }
+
+  function renderPage(page, scrollBehavior) {
     document.querySelectorAll('.nav-item').forEach(item => {
       const isTarget = item.dataset.page === page;
       item.classList.toggle('active', isTarget);
@@ -2212,46 +2215,67 @@ for (const link of document.querySelectorAll('.featured-link, .featured-caption'
  const projectHeader = document.querySelector('.projets-page-header');
  const projectBack = document.querySelector('#projects-back');
  const projectSheets = [...document.querySelectorAll('#page-projets .projet-detail')];
- let projectChoice, overviewScroll = 0;
- const projectScrollArea = () => innerWidth <= 768 ? document.scrollingElement : document.querySelector('.main');
+ const projectScrollArea = () => innerWidth <= 768 ? document.scrollingElement : document.getElementById('main-content');
+ let renderedHash;
+
+ function navigateTo(hash, scrollBehavior = 'instant', state = null) {
+   if (location.hash !== hash) history.pushState(state, '', hash);
+   restorePage(scrollBehavior);
+ }
+
  function showProject(index) {
-   goTo('projets', 'instant');
-   history.replaceState(null, '', '#projets/' + projectSheets[index].id);
-   overview.hidden = projectHeader.hidden = true;
-   projectBack.hidden = false;
-   projectSheets.forEach((sheet, i) => { sheet.hidden = i !== index; });
-   projectScrollArea().scrollTo({top:0, behavior:'instant'});
+   const sheet = projectSheets[index];
+   if (!sheet) return;
+   navigateTo('#projets/' + sheet.id, 'instant', {
+     fromProjectOverview: location.hash === '#projets',
+   });
    projectBack.focus({preventScroll:true});
  }
- function showProjectOverview() {
-   overview.hidden = projectHeader.hidden = false;
-   projectBack.hidden = true;
-   projectSheets.forEach(sheet => { sheet.hidden = true; });
- }
+
  for (const button of overview.querySelectorAll('button')) {
    button.addEventListener('click', () => {
-     projectChoice = button;
-     overviewScroll = projectScrollArea().scrollTop;
+     if (location.hash === '#projets') {
+       history.replaceState({
+         ...history.state,
+         overviewScroll: projectScrollArea().scrollTop,
+         projectIndex: Number(button.dataset.project),
+       }, '');
+     }
      showProject(Number(button.dataset.project));
    });
  }
+
  projectBack.addEventListener('click', () => {
-   history.replaceState(null, '', '#projets');
-   showProjectOverview();
-   projectScrollArea().scrollTo({top:overviewScroll, behavior:'instant'});
-   projectChoice?.focus({preventScroll:true});
+   if (history.state?.fromProjectOverview) history.back();
+   else navigateTo('#projets');
  });
- document.querySelector('[data-page="projets"] button').addEventListener('click', showProjectOverview);
- function restorePage() {
-   const [page, sheetId] = location.hash.slice(1).split('/');
-   showProjectOverview();
-   const index = projectSheets.findIndex(sheet => sheet.id === sheetId);
-   if (page === 'projets' && index >= 0) showProject(index);
-   else if (document.getElementById('page-' + page)) goTo(page);
-   else goTo('accueil');
+
+ function restorePage(scrollBehavior = 'instant', fromHistory = false) {
+   const hash = location.hash;
+   const [requestedPage, sheetId] = hash.slice(1).split('/');
+   const page = document.getElementById('page-' + requestedPage) ? requestedPage : 'accueil';
+   const projectId = requestedPage === 'projets' ? sheetId : requestedPage;
+   const index = projectSheets.findIndex(sheet => sheet.id === projectId);
+   const activePage = index >= 0 ? 'projets' : page;
+   const route = '#' + activePage + (index >= 0 ? '/' + projectSheets[index].id : '');
+   if (hash !== route) history.replaceState(history.state, '', route);
+   if (renderedHash === route) return;
+   renderedHash = route;
+
+   overview.hidden = projectHeader.hidden = index >= 0;
+   projectBack.hidden = index < 0;
+   projectSheets.forEach((sheet, i) => { sheet.hidden = i !== index; });
+   renderPage(activePage, scrollBehavior);
+
+   if (route === '#projets' && fromHistory && history.state?.overviewScroll !== undefined) {
+     projectScrollArea().scrollTo({top:history.state.overviewScroll, behavior:'instant'});
+     overview.querySelector(`[data-project="${history.state.projectIndex}"]`)?.focus({preventScroll:true});
+   }
  }
+
  restorePage();
- window.addEventListener('hashchange', restorePage);
+ window.addEventListener('popstate', () => restorePage('instant', true));
+ window.addEventListener('hashchange', () => restorePage('instant', true));
  </script></body>
 </html>
 
