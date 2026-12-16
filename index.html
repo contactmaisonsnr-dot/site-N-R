@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maisons N&amp;R | Architecte d'intérieur à Maisons-Laffitte</title>
+  <link rel="icon" type="image/png" href="nr-logo-original.png">
 
   <!-- ═══ SEO ═══ -->
   <meta name="description" content="Clara Jouve, architecte d'intérieur pour particuliers et professionnels. Rénovation, aménagement sur mesure et décoration à Maisons-Laffitte et dans l'Ouest parisien.">
@@ -2035,7 +2036,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 
     const dots = dotsWrap.querySelectorAll('.carousel-dot');
 
-    const looping = Boolean(carousel.closest('.lead-photo')) && slides.length > 1;
+    const looping = slides.length > 1;
     let position = looping ? 1 : 0;
     let moving = false;
     let finishTimer;
@@ -2060,7 +2061,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
       for (const copy of [firstCopy, lastCopy]) {
         copy.setAttribute('aria-hidden', 'true');
         copy.removeAttribute('id');
-        copy.loading = 'eager';
+        copy.loading = carousel.closest('.lead-photo') ? 'eager' : 'lazy';
       }
       track.prepend(lastCopy);
       track.append(firstCopy);
