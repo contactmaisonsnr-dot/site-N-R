@@ -1448,6 +1448,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
  #page-apropos .bio-story h2 {margin-bottom:18px}
  #page-apropos .bio-spread h3 {font-size:28px;margin-bottom:16px}
 }
+.nav-btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1465,19 +1466,19 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
 <ul class="nav-list" role="list">
 <li class="nav-item active" data-page="accueil">
 <div aria-hidden="true" class="bar"></div>
-<button aria-current="page" class="nav-btn">Accueil</button>
+<a aria-current="page" class="nav-btn" href="/">Accueil</a>
 </li>
 <li class="nav-item" data-page="apropos">
 <div aria-hidden="true" class="bar"></div>
-<button class="nav-btn">À propos</button>
+<a class="nav-btn" href="/a-propos/">À propos</a>
 </li>
 <li class="nav-item" data-page="projets">
 <div aria-hidden="true" class="bar"></div>
-<button class="nav-btn">Projets</button>
+<a class="nav-btn" href="/projets/">Projets</a>
 </li>
 <li class="nav-item" data-page="contact">
 <div aria-hidden="true" class="bar"></div>
-<button class="nav-btn">Contact</button>
+<a class="nav-btn" href="/contact/">Contact</a>
 </li>
 
 </ul>
@@ -2020,7 +2021,7 @@ figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;
     }
   }
 
-  document.querySelectorAll('.nav-btn').forEach(btn => {
+  document.querySelectorAll('button.nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       goTo(btn.closest('.nav-item').dataset.page);
     });

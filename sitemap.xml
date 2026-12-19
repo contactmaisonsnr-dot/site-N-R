@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://maisonsnr.fr/</loc>
-    <lastmod>2026-10-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://maisonsnr.fr/</loc></url>
+  <url><loc>https://maisonsnr.fr/a-propos/</loc></url>
+  <url><loc>https://maisonsnr.fr/projets/</loc></url>
+  <url><loc>https://maisonsnr.fr/contact/</loc></url>
+  <url><loc>https://maisonsnr.fr/projets/etude-colorimetrique-copropriete-le-pecq/</loc></url>
+  <url><loc>https://maisonsnr.fr/projets/decoration-studio-paris-15/</loc></url>
 </urlset>
